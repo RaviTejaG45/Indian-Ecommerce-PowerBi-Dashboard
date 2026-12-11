@@ -36,3 +36,152 @@ Returned Orders = DISTINCTCOUNT(returns[order_id])
 
 -- Average Customer Rating
 Average Customer Rating = AVERAGE(customer_reviews[rating])
+
+-- Returning Customers
+Returning Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(orders[customer_id]),
+        CALCULATE(DISTINCTCOUNT(orders[order_id])) > 1
+    )
+)
+
+
+-- Retention Rate
+Retention Rate =
+DIVIDE(
+    [Returning Customers],
+    [Total Customers],
+    0
+)
+
+
+-- Average Customer Lifetime Value
+Average Customer Lifetime Value =
+DIVIDE(
+    [Total Revenue],
+    [Total Customers],
+    0
+)
+
+
+-- Customer Rating Max
+Customer Rating Max = 5
+
+-- Diff Products Sold
+Diff Products Sold =
+DISTINCTCOUNT(order_items[product_id])
+
+
+-- Profit Margin
+Profit Margin =
+DIVIDE(
+    [Total Profit],
+    [Product Revenue],
+    0
+)
+
+
+-- Total Quantity
+Total Quantity =
+SUM(order_items[quantity])
+
+
+-- Products Rank
+Products Rank =
+RANKX(
+    ALL(products[product_name]),
+    [Product Revenue],
+    ,
+    DESC,
+    DENSE
+)
+
+-- Revenue PY
+Revenue PY =
+CALCULATE(
+    [Total Revenue],
+    SAMEPERIODLASTYEAR(DateTable[Date])
+)
+
+
+-- City Revenue %
+City Revenue % =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE(
+        [Total Revenue],
+        ALL(orders[delivery_city])
+    ),
+    0
+)
+
+-- Failed Orders
+Failed Orders =
+CALCULATE(
+    DISTINCTCOUNT(orders[order_id]),
+    payments[payment_status] = "Failed"
+)
+
+
+-- Total Cancelled
+Total Cancelled =
+CALCULATE(
+    DISTINCTCOUNT(orders[order_id]),
+    orders[order_status] = "Cancelled"
+)
+
+
+-- Total Delivered Orders
+Total Delivered Orders =
+CALCULATE(
+    DISTINCTCOUNT(orders[order_id]),
+    orders[order_status] = "Delivered"
+)
+
+
+-- Total Successful Payment
+Total Successful Payment =
+CALCULATE(
+    COUNTROWS(payments),
+    payments[payment_status] = "Success"
+)
+
+-- Delayed Shipments
+Delayed Shipments =
+CALCULATE(
+    COUNTROWS(shipments),
+    shipments[delayed_flag] = 1
+)
+
+
+-- On Time Delivery Rate
+On Time Delivery Rate =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(shipments),
+        shipments[delayed_flag] = 0
+    ),
+    COUNTROWS(shipments),
+    0
+)
+
+-- Revenue Contribution Marketing
+Revenue Contribution Marketing =
+DIVIDE(
+    CALCULATE(
+        [Total Revenue],
+        NOT ISBLANK(orders[campaign_id])
+    ),
+    [Total Revenue],
+    0
+)
+
+
+-- Campaign ROI
+Campaign ROI =
+DIVIDE(
+    [Campaign Revenue] - [Total Campaign Spend],
+    [Total Campaign Spend],
+    0
+)
