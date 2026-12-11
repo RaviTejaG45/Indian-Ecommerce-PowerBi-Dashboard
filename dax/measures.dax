@@ -17,3 +17,22 @@ DIVIDE(
     [Revenue PY],
     0
 )
+
+-- Total Profit
+Total Profit = SUM(order_items[profit])
+
+
+-- Average Delivery Days
+Average Delivery Days = AVERAGE(shipments[delivery_days])
+
+
+-- Total Customers
+Total Customers = DISTINCTCOUNT(customers[customer_id])
+
+
+-- Returned Orders
+Returned Orders = DISTINCTCOUNT(returns[order_id])
+
+
+-- Average Customer Rating
+Average Customer Rating = AVERAGE(customer_reviews[rating])
