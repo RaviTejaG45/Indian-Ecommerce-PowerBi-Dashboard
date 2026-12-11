@@ -1,8 +1,19 @@
-/*
-Project: Indian E-Commerce Sales & Customer Analytics
-Tool: Microsoft Power BI
-Language: DAX
+-- Total Revenue
+Total Revenue = SUM(orders[final_amount])
 
-This file contains the DAX measures used in the
-Power BI dashboard.
-*/
+
+-- Total Orders
+Total Orders = DISTINCTCOUNT(orders[order_id])
+
+
+-- Product Revenue
+Product Revenue = SUM(order_items[item_revenue])
+
+
+-- YoY Growth %
+YoY Growth % =
+DIVIDE(
+    [Total Revenue] - [Revenue PY],
+    [Revenue PY],
+    0
+)
